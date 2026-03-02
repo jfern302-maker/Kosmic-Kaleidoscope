@@ -18,6 +18,11 @@
         }
         /* p5.js canvas will be created directly in body and implicitly become a flex item */
         /* It will expand to fill available space due to flex container default behavior */
+        #canvas-container {
+            flex-grow: 1; /* Allow canvas container to take available space */
+            min-width: 0; /* Important for flex items to shrink */
+            overflow: hidden; /* Prevent content from overflowing */
+        }
         #ui-panel {
             width: 280px; /* Fixed width for the UI panel */
             padding: 0 20px;
@@ -25,7 +30,6 @@
             height: 100vh; /* Full viewport height */
             overflow-y: auto; /* Scroll if content overflows vertically */
             border-left: 1px solid #ccc;
-            margin-left: auto; /* Push the UI panel to the right */
         }
         button {
             display: block;
@@ -43,6 +47,7 @@
     </style>
 </head>
 <body>
+    <div id="canvas-container"></div>
     <div id="ui-panel">
         <h2>Robot Controls</h2>
         <p>Connect an Arduino with the required hardware, or use the preview buttons below!</p>
