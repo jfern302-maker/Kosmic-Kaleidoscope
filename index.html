@@ -3,71 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive P5.js Robot</title>
+    <title>Interactive Kaleidoscope</title>
+    <!-- Use p5.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <!-- Use p5.webserial CDN -->
     <script src="https://unpkg.com/@gohai/p5.webserial@^1/libraries/p5.webserial.js"></script>
     <script src="./sketch.js"></script>
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            display: flex; /* Make body a flex container */
-            flex-direction: row; /* Arrange items horizontally */
-        }
-        /* p5.js canvas will be created directly in body and implicitly become a flex item */
-        /* It will expand to fill available space due to flex container default behavior */
-        #canvas-container {
-            flex-grow: 1; /* Allow canvas container to take available space */
-            min-width: 0; /* Important for flex items to shrink */
-            overflow: hidden; /* Prevent content from overflowing */
-        }
-        #ui-panel {
-            width: 280px; /* Fixed width for the UI panel */
-            padding: 0 20px;
-            background-color: #f0f0f0;
-            height: 100vh; /* Full viewport height */
-            overflow-y: auto; /* Scroll if content overflows vertically */
-            border-left: 1px solid #ccc;
-        }
-        button {
-            display: block;
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            background-color: #fff;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #e9e9e9;
-        }
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #121212; }
     </style>
 </head>
 <body>
-    <div id="canvas-container"></div>
-    <div id="ui-panel">
-        <h2>Robot Controls</h2>
-        <p>Connect an Arduino with the required hardware, or use the preview buttons below!</p>
-        
-        <hr>
-
-        <h3>Hardware Controls</h3>
-        <p><b>Joystick X-Axis:</b> Change Color</p>
-        <p><b>Joystick Y-Axis:</b> Change Size</p>
-        <p><b>Potentiometer:</b> Adjust Fuzziness</p>
-        <p><b>Joystick Button:</b> Jump</p>
-        
-        <hr>
-
-        <h3>Preview Buttons</h3>
-        <button id="btn-connect">Connect to Arduino</button>
-        <button id="btn-jump">Preview Jump</button>
-        <button id="btn-color">Preview Color</button>
-        <button id="btn-size">Preview Size</button>
-        <button id="btn-fuzz">Preview Fuzz</button>
-    </div>
 </body>
 </html>

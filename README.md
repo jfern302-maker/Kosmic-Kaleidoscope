@@ -1,88 +1,81 @@
-# P5.js & Web Serial Interactive Robot
+# Kosmic Kaleidoscope: Retro-Futurist 3D Tunnel
 
 ```
-      //,___,
-     [O.o]
-     /)__)
---"--"-"--
+   _________________________________________________
+  | [][][][][][][][][][][][][][][][][][][][][][][] |
+  | []                                          [] |
+  | []     K O S M I C   K A L E I D O S C O P E   [] |
+  | []           SYSTEM VERSION 1.0             [] |
+  | []__________________________________________[] |
+  |_________________________________________________|
 ```
 
-A simple and fun project demonstrating the power of the Web Serial API to connect a p5.js sketch with physical hardware like an Arduino, a joystick, and a potentiometer. Control a friendly robot character in your browser!
+Welcome to the **Kosmic Kaleidoscope**, an immersive, interactive 3D light machine. This project utilizes the Web Serial API to bridge physical hardware (Arduino, Joystick, Potentiometer) with a high-performance p5.js visual engine. 
+
+Enter an infinite tunnel of shifting geometry, steer through the Z-axis, and manipulate the fabric of reality using retro-inspired tactical controls.
 
 ---
 
-## `//-` Hardware Components
+## `//-` Visual Experience
 
-> BEEP BOOP... COMPONENT LIST INCOMING...
+> INITIATING VISUAL PROTOCOLS...
 
-*   1 x Arduino Uno R3 (or a compatible clone)
-*   1 x 5-pin Joystick Module (KY-023 style)
-*   1 x 10k Potentiometer
-*   1 x Breadboard
-*   A handful of Jumper Wires
+*   **3D Tunnel Engine:** A 6-layer deep kaleidoscope system simulating movement through space.
+*   **90s Retro Aesthetic:** A "Nintendo Screen Green" UI featuring monochromatic palettes, CRT scanlines, and a command-line terminal interface.
+*   **Motion Trails:** High-persistence fading effects that create ghostly light paths as you travel.
+*   **Reactive Architecture:** Fully responsive UI that scales to any browser window size.
 
 ---
 
-## `//-` Circuit Assembly
+## `//-` Hardware Interface
 
-> PROCESSING... WIRING DIRECTIVES...
+> LINKING ANALOG INPUT DEVICES...
 
-### Joystick Module
-*   `GND` → `GND` on Arduino
-*   `+5V` → `5V` on Arduino
-*   `VRx` (X-axis) → `A0` on Arduino
-*   `VRy` (Y-axis) → `A1` on Arduino
-*   `SW` (Switch) → `D2` on Arduino
+*   **1 x Arduino Uno** (or compatible)
+*   **1 x 2-Axis Joystick** (KY-023)
+*   **1 x 10k Potentiometer**
+*   **1 x Tactical Button** (Integrated in Joystick)
 
-### Potentiometer
-*   **Pin 1** (Left) → `GND` on Arduino
-*   **Pin 2** (Middle) → `A2` on Arduino
-*   **Pin 3** (Right) → `5V` on Arduino
+### Wiring Diagram
+*   **Joystick X (Left/Right):** `A0`
+*   **Joystick Y (Forward/Back):** `A1`
+*   **Joystick SW (Randomize):** `D2`
+*   **Potentiometer (Reflections):** `A2`
+
+---
+
+## `//-` System Controls
+
+> COMMAND INPUTS RECOGNIZED...
+
+*   **STEER (Joystick L/R):** Lean the tunnel left or right to "drive" through the geometry. This also accelerates or reverses the automatic color cycle.
+*   **THROTTLE (Joystick F/B):** Accelerate forward into the tunnel or reverse to slow down. The system maintains a constant slow forward drift by default.
+*   **COMPLEXITY (Potentiometer):** Rotate to increase or decrease the number of reflections (segments) in the kaleidoscope.
+*   **RANDOMIZE (Button Press):** Instantly jumble the tunnel's architecture, choosing new primitive shapes (Square, Circle, Triangle, Star) and unique rotation speeds for every layer.
 
 ---
 
 ## `//-` Software Setup
 
-> COMPILING INSTRUCTIONS...
+> EXECUTING DEPLOYMENT SEQUENCE...
 
-### 1. Arduino
-This project uses **PlatformIO** to manage the Arduino code.
-1.  Open the project folder in VS Code with the PlatformIO IDE extension installed.
-2.  Connect your Arduino via USB.
-3.  Upload the code using the PlatformIO "Upload" command (often a right-arrow icon `→` in the status bar).
-
-### 2. P5.js Web Sketch
-The p5.js sketch must be run from a local web server because the Web Serial API requires a secure context (`localhost` or `https`).
-1.  The easiest way is to use the **Live Server** extension in VS Code.
-2.  Right-click on the `index.html` file and choose "Open with Live Server".
-3.  Your browser will open to the correct address.
+1.  **Arduino:** Upload the provided C++ code via **PlatformIO** to your board.
+2.  **Web Sketch:** Launch `index.html` using a local server (e.g., VS Code **Live Server**).
+3.  **Establish Link:** Click the **"CONNECT SERIAL"** button in the Kosmic Kaleidoscope control center to begin the data stream.
+4.  **Manual:** Use the **"INSTRUCTIONS"** button for a live refresher on the flight controls.
 
 ---
 
-## `//-` Robot Controls
+## `//-` Technical Architecture
 
-> INITIATING USER INTERFACE...
+> ANALYZING SYSTEM CORE...
+
+*   **Object-Oriented Design:** The system is built on modular `Kaleidoscope`, `CustomButton`, and `SensorData` classes, making it highly scalable and easy to extend.
+*   **Buffered Rendering:** Uses `p5.Graphics` for trail persistence, allowing the UI to remain crisp while the visuals fade smoothly.
+*   **Lerp Physics:** Smooth interpolation is used for menu animations, tunnel steering, and self-centering mechanics.
 
 ```
-   [@@]
-  /|__|
-  d -- b
+ [ TERMINAL STATUS: ONLINE ]
+ [ SHAPES: DYNAMIC         ]
+ [ COLOR:  HEX_ENABLED     ]
 ```
-
-*   **Connect:** Click the "Connect to Arduino" button in the p5.js sketch to start the connection.
-*   **Color:** Move the joystick **left and right** to change the robot's color.
-*   **Size:** Move the joystick **up and down** to change the robot's size.
-*   **Fuzziness:** Turn the **potentiometer** to make the robot's outline fuzzy or smooth.
-*   **Jump:** **Press** the joystick button to make the robot jump.
-
----
-
-## `//-` Project Demo
-
-> VISUAL DATA... PROCESSING...
-
-![A photo of the project setup](IMG_1155.JPG)
-
-### Demo Videos
-*   [Demonstration Video 1](IMG_1156.MOV)
-*   [Demonstration Video 2](IMG_1157.MOV)
